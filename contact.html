@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - JobConnect</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #0078ff, #00c3ff);
+      color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .contact-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 40px;
+      max-width: 700px;
+      width: 100%;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      animation: fadeIn 0.6s ease;
+    }
+
+    .contact-box h1 {
+      color: #0078ff;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .contact-box p {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact-form input, .contact-form textarea {
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    .contact-form button {
+      background: #0078ff;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+      background: #005fcc;
+    }
+
+    .contact-info {
+      margin-top: 30px;
+      text-align: center;
+      color: #555;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="contact-box">
+    <h1>Contact Us</h1>
+    <p>We’d love to hear from you! Fill out the form below or reach us directly.</p>
+
+    <form class="contact-form" id="contactForm">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea placeholder="Your Message" rows="4" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div class="contact-info">
+      <p>📞 +91 98765 43210</p>
+      <p>📧 support@jobconnect.com</p>
+      <p>🏢 Bangalore, India</p>
+    </div>
+
+    <div style="text-align:center; margin-top:20px;">
+      <button onclick="window.location.href='index.html'">← Back to Home</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("✅ Your message has been sent! We’ll get back to you soon.");
+      document.getElementById("contactForm").reset();
+    });
+  </script>
+</body>
+</html>

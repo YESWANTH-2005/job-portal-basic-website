@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Jobs - JobConnect</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* JOB PAGE STYLES */
+    body {
+      font-family: "Poppins", sans-serif;
+      /* ✅ Background image instead of color */
+      background: url("https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80") 
+                  no-repeat center center fixed;
+      background-size: cover;
+
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+
+    /* Transparent white box for form */
+    .job-page {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      border-radius: 16px;
+      width: 400px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+      backdrop-filter: blur(6px);
+    }
+
+    .job-page h2 {
+      color: #0078ff;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .job-page select,
+    .job-page button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    .job-page button {
+      background: #0078ff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    .job-page button:hover {
+      background: #005fcc;
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="job-page">
+    <h2>What Type of Job Are You Looking For?</h2>
+
+    <select id="jobType">
+      <option value="">-- Select Job Type --</option>
+      <option value="Frontend Developer">Frontend Developer</option>
+      <option value="Backend Developer">Backend Developer</option>
+      <option value="UI/UX Designer">UI/UX Designer</option>
+      <option value="Data Scientist">Data Scientist</option>
+      <option value="DevOps Engineer">DevOps Engineer</option>
+    </select>
+
+    <button id="findJobBtn">APPLY</button>
+  </div>
+
+  <script>
+    document.getElementById("findJobBtn").addEventListener("click", function() {
+      const jobType = document.getElementById("jobType").value;
+
+      if (jobType === "") {
+        alert("Please select a job type before applying.");
+        return;
+      }
+
+      // Redirect to apply.html with job type in URL
+      window.location.href = `apply.html?jobType=${encodeURIComponent(jobType)}`;
+    });
+  </script>
+</body>
+</html>

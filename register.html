@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register - JobConnect</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* REGISTER PAGE STYLES */
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to right, #00c3ff, #0078ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #333;
+    }
+
+    .register-container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      width: 420px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      animation: fadeIn 0.6s ease;
+    }
+
+    .register-container h2 {
+      color: #0078ff;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .register-container input,
+    .register-container select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .register-container button {
+      width: 100%;
+      padding: 12px;
+      background: #0078ff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .register-container button:hover {
+      background: #005fcc;
+    }
+
+    .register-container p {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .register-container a {
+      color: #0078ff;
+      text-decoration: none;
+    }
+
+    .register-container a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <h2>Create Your Account</h2>
+    <form id="registerForm">
+      <input type="text" id="fullname" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email Address" required />
+      <input type="password" id="password" placeholder="Password" required />
+
+      <select id="role" required>
+        <option value="">-- Select Role --</option>
+        <option value="jobseeker">Job Seeker</option>
+        <option value="employer">Employer</option>
+      </select>
+
+      <input type="text" id="skills" placeholder="Your Key Skills (e.g. React, Python, Java)" required />
+      <input type="text" id="location" placeholder="Preferred Location" required />
+
+      <button type="submit">Register</button>
+    </form>
+
+    <p>Already have an account? <a href="login.html">Login</a></p>
+  </div>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("fullname").value;
+      const email = document.getElementById("email").value;
+      const role = document.getElementById("role").value;
+
+      alert(`✅ Registration Successful!\nWelcome, ${name} (${role})`);
+
+      // Redirect back to login page
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>
